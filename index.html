@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>So You Want to Trade: A Beginner's Roadmap</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f6f8fa;
+    --bg-card: #f8fafc;
+    --border: #e2e8f0;
+    --text: #1f2937;
+    --text-dim: #64748b;
+    --accent: #16a34a;
+    --accent-dim: #dcfce7;
+    --red: #dc2626;
+    --amber: #d97706;
+    --blue: #2563eb;
+    --mono: "SF Mono", "Cascadia Code", Consolas, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  /* ---------- layout ---------- */
+  .layout { display: flex; min-height: 100vh; }
+  nav {
+    width: 270px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--bg-soft);
+    border-right: 1px solid var(--border);
+    padding: 28px 0 40px;
+  }
+  nav .brand {
+    padding: 0 22px 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  nav .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+  nav .brand p { font-size: 12.5px; color: var(--text-dim); margin-top: 3px; }
+  nav a {
+    display: block;
+    padding: 7px 22px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+    transition: color .15s, border-color .15s;
+  }
+  nav a:hover { color: var(--text); }
+  nav a.active { color: var(--accent); border-left-color: var(--accent); background: rgba(22,163,74,.06); }
+  nav a.sub { padding-left: 38px; font-size: 13px; }
+  nav .nav-group { margin-bottom: 2px; }
+  main {
+    flex: 1;
+    min-width: 0;
+    padding: 56px 48px 120px;
+  }
+  .content { max-width: 780px; margin: 0 auto; }
+
+  /* ---------- typography ---------- */
+  h2 {
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    margin: 72px 0 8px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  section:first-of-type h2 { margin-top: 0; border-top: none; padding-top: 0; }
+  h2 .chip {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--mono);
+    color: var(--accent);
+    background: rgba(22,163,74,.08);
+    border: 1px solid rgba(22,163,74,.3);
+    border-radius: 20px;
+    padding: 2px 12px;
+    vertical-align: middle;
+    margin-right: 10px;
+    transform: translateY(-3px);
+  }
+  h3 { font-size: 20px; margin: 40px 0 10px; letter-spacing: -0.01em; }
+  h4 { font-size: 16.5px; margin: 28px 0 8px; }
+  p { margin: 14px 0; }
+  .lede { font-size: 18.5px; color: var(--text-dim); margin-bottom: 28px; }
+  strong { color: #0f172a; }
+  em { color: var(--text); }
+  code {
+    font-family: var(--mono);
+    font-size: 14.5px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+  }
+  ul, ol { margin: 14px 0 14px 26px; }
+  li { margin: 7px 0; }
+  a { color: var(--blue); }
+
+  /* ---------- components ---------- */
+  .callout {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    background: var(--bg-card);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 22px 0;
+    font-size: 15.5px;
+  }
+  .callout.warn { border-left-color: var(--red); }
+  .callout.note { border-left-color: var(--amber); }
+  .callout .tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-family: var(--mono);
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .callout.warn .tag { color: var(--red); }
+  .callout.note .tag { color: var(--amber); }
+  .callout p { margin: 6px 0; }
+
+  .example {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-size: 15.5px;
+  }
+  .example .ex-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-family: var(--mono);
+    color: var(--blue);
+    margin-bottom: 10px;
+  }
+  .example p { margin: 8px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 22px 0;
+    font-size: 15px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    color: var(--text-dim);
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-weight: 600;
+  }
+  td.num { font-family: var(--mono); font-size: 14px; }
+  .good { color: var(--accent); }
+  .bad { color: var(--red); }
+
+  details {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 18px 0;
+    overflow: hidden;
+  }
+  details summary {
+    cursor: pointer;
+    padding: 14px 20px;
+    font-weight: 600;
+    font-size: 15.5px;
+    list-style: none;
+    user-select: none;
+  }
+  details summary::before { content: "▸ "; color: var(--accent); }
+  details[open] summary::before { content: "▾ "; }
+  details .body { padding: 0 20px 16px; font-size: 15.5px; }
+  details .body p { margin: 8px 0; }
+
+  figure { margin: 26px 0; }
+  figure svg { width: 100%; height: auto; display: block; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; }
+  figcaption { font-size: 13.5px; color: var(--text-dim); margin-top: 8px; text-align: center; }
+
+  /* ---------- calculators ---------- */
+  .calc {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin: 26px 0;
+  }
+  .calc h4 { margin: 0 0 4px; font-size: 16px; }
+  .calc .calc-sub { font-size: 13.5px; color: var(--text-dim); margin-bottom: 16px; }
+  .calc .row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .calc .field { flex: 1; min-width: 130px; }
+  .calc label { display: block; font-size: 12.5px; color: var(--text-dim); margin-bottom: 4px; }
+  .calc input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 15px;
+    padding: 8px 10px;
+  }
+  .calc input:focus { outline: none; border-color: var(--accent); }
+  .calc .result {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 15px;
+  }
+  .calc .result .big { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--accent); }
+  .calc .result .sub { font-size: 13.5px; color: var(--text-dim); margin-top: 4px; }
+
+  @media (max-width: 900px) {
+    nav { display: none; }
+    main { padding: 32px 20px 80px; }
+    body { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav id="nav">
+  <div class="brand">
+    <h1>So You Want to Trade</h1>
+    <p>A beginner's roadmap, no fluff</p>
+  </div>
+  <div class="nav-group"><a href="#start">Read this first</a></div>
+  <div class="nav-group"><a href="#ch1">1 · Why trade at all</a></div>
+  <div class="nav-group"><a href="#ch2">2 · The markets</a></div>
+  <div class="nav-group"><a href="#ch3">3 · Two schools of analysis</a></div>
+  <div class="nav-group">
+    <a href="#ch4">4 · Technical analysis</a>
+    <a href="#ch4-sr" class="sub">Support &amp; resistance</a>
+    <a href="#ch4-tf" class="sub">Timeframes</a>
+    <a href="#ch4-ind" class="sub">Indicators</a>
+  </div>
+  <div class="nav-group">
+    <a href="#ch5">5 · The math</a>
+    <a href="#ch5-rr" class="sub">R and R:R</a>
+    <a href="#ch5-exp" class="sub">Hit rate &amp; expectancy</a>
+    <a href="#ch5-dd" class="sub">Drawdown</a>
+  </div>
+  <div class="nav-group">
+    <a href="#ch6">6 · Risk management</a>
+    <a href="#ch6-stop" class="sub">Stop losses</a>
+    <a href="#ch6-size" class="sub">Position sizing</a>
+    <a href="#ch6-mgmt" class="sub">Trade management</a>
+  </div>
+  <div class="nav-group"><a href="#ch7">7 · Your toolkit</a></div>
+  <div class="nav-group"><a href="#ch8">8 · Getting started</a></div>
+  <div class="nav-group"><a href="#ch9">9 · Trading for real</a></div>
+  <div class="nav-group"><a href="#ch10">10 · How traders die</a></div>
+  <div class="nav-group"><a href="#resources">Resources</a></div>
+</nav>
+<main>
+<div class="content">
+<section id="start">
+<h2>Read this first</h2>
+<p class="lede">Most people who start trading lose money. Not because markets are rigged, but because they skip the boring parts (the math, the risk rules, the journaling) and jump straight to buying things that are going up. This guide exists so you don't do that.</p>
+<p>Here's the honest pitch: trading is a skill, like playing poker or flying a plane. It can be learned, but the learning is slow, the tuition is paid in real losses, and the market doesn't care how smart you are. If you read this whole guide and walk away thinking "this is more work than I expected", good. That's the correct takeaway. The people who lose fastest are the ones who thought it would be easy.</p>
+<p>Read it in order. The chapters build on each other, and the most important one is the math chapter, the one most beginners skip.</p>
+<div class="callout warn">
+<span class="tag">Ground rule</span>
+<p>Nothing here is financial advice. It's a map of the skill. Whether you should trade at all, and with how much, is your call, and the right answer for most people, most of the time, is "with money you can fully afford to lose."</p>
+</div>
+</section>
+
+<section id="ch1">
+<h2><span class="chip">01</span>Why trade at all?</h2>
+<p class="lede">Before you learn how, be honest about why. The answer changes everything downstream.</p>
+
+<h3>Trading vs. investing</h3>
+<p>Investing is buying an asset because you believe it will be worth more in years. You're betting on the thing itself: the company, the network, the economy. Time is your friend. You can be wrong for two years and still be right.</p>
+<p>Trading is different. You're not really betting on the asset. You're betting on <strong>what other people will do next</strong>. A trader can be bearish on a stock long-term and still buy it for a three-day bounce. The asset is just the vehicle. What you're actually trading is price behavior, and your edge (if you have one) comes from reading that behavior better than the person on the other side of your trade.</p>
+<p>That last part matters more than beginners realize: <strong>every trade has a counterparty</strong>. When you buy, someone sells to you. One of you is making a mistake. In your first year, it's usually you, and that's fine, as long as your mistakes are small enough to survive. Which is what half of this guide is about.</p>
+
+<div class="example">
+<div class="ex-title">Example: same asset, two different games</div>
+<p>Two people buy Bitcoin at $60,000.</p>
+<p><strong>The investor</strong> plans to hold for five years. When price drops to $48,000, she does nothing, or maybe buys more. Her thesis is about adoption over years; a 20% drawdown is noise.</p>
+<p><strong>The trader</strong> bought because price reclaimed a level it had rejected from three times, expecting a quick move to $65,000. When price drops to $58,400, his invalidation level, he sells at a small loss and moves on. His thesis wasn't "Bitcoin is good." It was "price should go up from here, soon." It didn't, so the trade is over.</p>
+<p>Neither is wrong. But mixing the two, entering as a trader and then "becoming an investor" when the trade goes against you, is one of the classic ways accounts die.</p>
+</div>
+
+<h3>Bad reasons to trade</h3>
+<p>You'll notice these in yourself at some point. Everyone does.</p>
+<ul>
+<li><strong>"I need money fast."</strong> Trading with money you need is trading with a gun to your head. Desperation makes you take bad trades, size too big, and hold losers. The market smells it.</li>
+<li><strong>"My friend turned $2k into $50k."</strong> Maybe he did. You saw the winning lottery ticket, not the ten thousand losing ones. Survivorship bias is the marketing department of trading.</li>
+<li><strong>"It looks easy, price only goes up."</strong> You are almost certainly reading this near the end of a bull market, because that's when beginners show up. Everyone is a genius in a bull market, until they're not.</li>
+</ul>
+
+<h3>Good reasons to trade</h3>
+<p>There are real ones: you enjoy competitive, probabilistic games and can handle losing at them. You want a skill that compounds over decades. You have stable income, savings, and spare capital to learn with. You're the kind of person who can follow rules you wrote for yourself even when you don't feel like it, or you're willing to become that person.</p>
+<p>Notice what's not on the list: being smart. Plenty of brilliant people are terrible traders. The skill isn't intelligence. It's <strong>discipline under uncertainty</strong>, which is rarer and, thankfully, trainable.</p>
+
+<div class="callout">
+<span class="tag">The one-sentence version</span>
+<p>Trade because you want to learn a hard skill with your risk strictly capped, never because you need the money.</p>
+</div>
+</section>
+
+<section id="ch2">
+<h2><span class="chip">02</span>The markets</h2>
+<p class="lede">Price charts look the same everywhere, but the games behind them differ: in hours, leverage, costs, and who you're playing against.</p>
+
+<h3>The main arenas</h3>
+<table>
+<tr><th>Market</th><th>Trades</th><th>Hours</th><th>What moves it</th><th>Beginner notes</th></tr>
+<tr><td><strong>Stocks</strong></td><td class="num">Company shares</td><td>Exchange hours, weekdays</td><td>Earnings, news, sector flows, the index itself</td><td>Regulated, slower, gaps overnight can jump your stop</td></tr>
+<tr><td><strong>Forex</strong></td><td class="num">Currency pairs</td><td>24/5</td><td>Central banks, macro data, rate differentials</td><td>Deep liquidity, but you're trading against banks and algos</td></tr>
+<tr><td><strong>Crypto</strong></td><td class="num">Coins &amp; tokens</td><td>24/7</td><td>Flows, narratives, leverage cascades</td><td>Most accessible, most volatile, never closes, which cuts both ways</td></tr>
+<tr><td><strong>Futures</strong></td><td class="num">Contracts on indices, commodities, rates</td><td>Nearly 24/5</td><td>Macro, positioning, seasonality</td><td>Standardized leverage; the professional's arena</td></tr>
+<tr><td><strong>Options</strong></td><td class="num">Rights to buy/sell at a price</td><td>Follows the underlying</td><td>Underlying price, time, volatility</td><td>A different sport entirely; learn direction first</td></tr>
+</table>
+
+<h3>What actually matters when choosing</h3>
+<p><strong>Liquidity.</strong> Trade things where you can get in and out instantly at a fair price. A beginner in an illiquid small-cap or micro-cap altcoin is paying an invisible tax on every trade through the spread, the gap between the buy price and the sell price. Stick to the major, boring, liquid instruments. Boring is good. Boring means your fills are honest.</p>
+<p><strong>Hours vs. your life.</strong> If you have a 9–5 in Europe, US stock market hours might suit you fine (the open is your evening). Crypto's 24/7 nature sounds convenient until you realize the market can wreck your position at 4 a.m. and there's always a reason to check the chart. Forex majors move most during London and New York sessions. Pick a market whose active hours you can actually be present for.</p>
+<p><strong>Volatility.</strong> More volatility means faster feedback and faster punishment. Crypto will teach you lessons in weeks that stocks would take years to deliver, but the lessons cost more per session.</p>
+
+<div class="callout note">
+<span class="tag">A thing nobody tells beginners</span>
+<p>You don't need to pick your "forever market" now. Price action skills transfer. Support and resistance on a EUR/USD chart works the same way on an ETH chart. Pick one liquid market, learn on it, and specialize later. What doesn't transfer is the leverage culture: crypto perps will let you borrow 50x on a whim, and that's not a feature, it's a trap. More on that in chapter 6.</p>
+</div>
+</section>
+
+<section id="ch3">
+<h2><span class="chip">03</span>Two schools of analysis</h2>
+<p class="lede">Fundamental analysis asks "what is this worth?" Technical analysis asks "what is price likely to do next?" Traders mostly live in the second question.</p>
+
+<h3>Fundamental analysis</h3>
+<p>Reading earnings reports, macro data, tokenomics, interest rate policy, building a picture of what an asset <em>should</em> be worth. It's how investors and long-horizon funds operate, and it works on long timescales. Its weakness for a short-term trader is brutal, though: <strong>the market can stay irrational longer than you can stay solvent</strong>. Being "right" about value doesn't tell you what price does this week, and this week is where your stop loss lives.</p>
+
+<h3>Technical analysis</h3>
+<p>Reading the chart itself: where price stopped before, where volume appeared, how fast moves happen. The underlying logic isn't magic lines. It's that <strong>charts are a record of other people's decisions</strong>, and people are repetitive. The trader who bought the high and is praying to break even, the fund that scales in at the same level each time, the cluster of stop losses sitting under an obvious low. These leave footprints. TA is the study of the footprints.</p>
+<p>Two warnings about TA before you fall in love with it. First, it's probabilistic, not predictive. A good level is a place where a trade has favorable odds, not a place where the market must turn. Second, it can turn into astrology if you let it. If your analysis has fourteen indicators and price is "about to explode" every day, you're not analyzing, you're decorating.</p>
+
+<div class="example">
+<div class="ex-title">Example: how the two schools collide</div>
+<p>A company reports blowout earnings, fundamentally great news. The stock opens up 8%... and then sells off all day, closing red. What happened? Everyone who wanted to buy the earnings story had already bought <em>before</em> the report. The good news arrived and there were no buyers left, only holders looking to sell into strength.</p>
+<p>The fundamentals said "up." Positioning said "down." Positioning won, as it usually does on the trading timescale. This is why traders watch <em>how price reacts to news</em> more than the news itself. Great news that can't lift price is one of the most bearish signals there is.</p>
+</div>
+
+<p>For this guide, we go deep on technicals, not because fundamentals don't matter, but because on the timeframes where you'll trade, the chart is your primary instrument. Knowing the fundamental backdrop (is the whole market risk-on or risk-off? is there a central bank meeting on Wednesday?) is still worth a few minutes of your day: at minimum, check the economic calendar so a scheduled news event doesn't detonate your position while you're making coffee.</p>
+</section>
+<section id="ch4">
+<h2><span class="chip">04</span>Technical analysis, the useful parts</h2>
+<p class="lede">You could spend ten years studying TA. You need about 10% of it to start, and it's the unglamorous 10%: levels, timeframes, and two or three indicators you actually understand.</p>
+
+<h3 id="ch4-sr">Support and resistance</h3>
+<p>A <strong>support</strong> is a price area where buying has repeatedly shown up and stopped declines. A <strong>resistance</strong> is where selling has repeatedly capped rallies. That's it. Everything else in TA is elaboration on this idea.</p>
+<p>Why do they work? Memory and unfinished business. The trader who missed the bounce at $100 tells himself he'll buy if it gets there again. The one who bought the top at $120 promises to sell "if it just gets back to my entry." Multiply by thousands of participants and you get zones where orders cluster. Price approaches, the orders fire, price reacts.</p>
+
+<figure>
+<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, sans-serif">
+  <!-- resistance zone -->
+  <rect x="40" y="60" width="680" height="26" fill="#dc2626" opacity="0.12"/>
+  <line x1="40" y1="73" x2="720" y2="73" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="712" y="54" fill="#dc2626" font-size="13" text-anchor="end">resistance ~ $120</text>
+  <!-- support zone -->
+  <rect x="40" y="238" width="680" height="26" fill="#16a34a" opacity="0.12"/>
+  <line x1="40" y1="251" x2="720" y2="251" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="712" y="290" fill="#16a34a" font-size="13" text-anchor="end">support ~ $100</text>
+  <!-- price path -->
+  <polyline points="50,210 85,160 115,80 140,110 175,170 205,245 235,215 265,150 300,76 330,120 360,180 395,248 425,200 455,130 490,72 520,64 545,50 580,90 615,70 650,40 690,55"
+    fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- touch markers -->
+  <circle cx="115" cy="80" r="5" fill="#dc2626"/>
+  <circle cx="300" cy="76" r="5" fill="#dc2626"/>
+  <circle cx="205" cy="245" r="5" fill="#16a34a"/>
+  <circle cx="395" cy="248" r="5" fill="#16a34a"/>
+  <circle cx="580" cy="90" r="5" fill="#2563eb"/>
+  <text x="596" y="106" fill="#2563eb" font-size="13">old resistance acting as support (retest)</text>
+  <text x="472" y="40" fill="#64748b" font-size="13">breakout</text>
+  <line x1="490" y1="46" x2="500" y2="66" stroke="#64748b" stroke-width="1"/>
+</svg>
+<figcaption>Price rejects resistance twice, holds support twice, breaks out, then the old ceiling gets retested as a floor. That retest is one of the most traded patterns in existence.</figcaption>
+</figure>
+
+<p>Practical rules that save beginners years:</p>
+<ul>
+<li><strong>Levels are zones, not lines.</strong> Price doesn't respect $100.00 exactly; it respects the area around it. If your plan requires price to reverse at a precise tick, your plan is fiction.</li>
+<li><strong>The obvious levels are the ones that matter.</strong> If you have to squint to see it, nobody else is watching it, and a level only works because others act on it. Prior swing highs and lows, round numbers, all-time highs, the stuff a child could point at.</li>
+<li><strong>Fewer touches ahead, more meaning.</strong> A level that's been defended five times has fewer defenders left. The classic pattern is support holding twice, weakly holding a third time, and folding on the fourth.</li>
+<li><strong>Broken support tends to become resistance</strong> (and vice versa). The people trapped on the wrong side of a break sell into any relief. That "flip retest" in the chart above is a bread-and-butter trade for a reason.</li>
+</ul>
+
+<h3 id="ch4-tf">Timeframes</h3>
+<p>The same chart drawn at different resolutions tells different stories, and none of them is the "true" one. A daily chart in a clean uptrend contains dozens of vicious hourly downtrends. Which one matters depends entirely on how long you intend to hold.</p>
+<p>The practical framework is <strong>top-down analysis</strong>: use a higher timeframe to decide <em>direction and location</em>, and a lower timeframe to decide <em>entry</em>. A common pairing for a beginner: read the story on the daily, refine on the 4-hour, execute on the 1-hour. The higher timeframe is the boss: when the 15-minute chart says "buy" and the daily says "you're at major resistance," the daily wins.</p>
+
+<div class="example">
+<div class="ex-title">Example: the timeframe trap</div>
+<p>A beginner opens a 5-minute chart and sees a beautiful uptrend: higher lows, strong candles. He buys. What he didn't check: on the daily chart, price is rallying directly into a level it's been rejected from for three months. His "uptrend" is four hours of movement inside a candle wick that daily traders are selling into. The 5-minute trend was real. It was just the wrong story. He wasn't early; he was exit liquidity.</p>
+</div>
+
+<p>One more thing about low timeframes: they feel more precise but they're mostly noise, and they multiply your trade count, which multiplies fees, mistakes, and emotional wear. Beginners should start on the 4-hour and daily. Slower charts give you time to think, and thinking time is the scarcest resource when you're new.</p>
+
+<h3 id="ch4-ind">Indicators</h3>
+<p>An indicator is arithmetic performed on price and drawn as a line. It contains no information the chart doesn't already contain. It just makes some property of price easier to see. That reframing matters, because beginners treat indicators as oracles and then stack five of them, all derived from the same prices, all agreeing with each other, and call it "confluence."</p>
+<p>The starter kit, which is genuinely enough:</p>
+<ul>
+<li><strong>Moving averages (20/50/200 EMA or SMA).</strong> Smooth out price to show trend. Price above a rising 200-day: uptrend, look for longs. That single filter, trading in the direction of the 200, would have saved a fortune for most beginners in history. MAs also act as dynamic support/resistance in trends.</li>
+<li><strong>RSI.</strong> Measures momentum. Useful not as "overbought = sell" (in strong trends, RSI stays overbought for weeks while price doubles) but for <em>divergence</em>: price makes a new high, RSI makes a lower high. Momentum is fading; treat the breakout with suspicion.</li>
+<li><strong>Volume.</strong> The only indicator that adds information beyond price, because it shows <em>conviction</em>. A breakout on triple average volume has real participation. A breakout on dead volume is a rumor. Learn to glance at it on every setup.</li>
+</ul>
+
+<div class="callout">
+<span class="tag">Rule of thumb</span>
+<p>If you can't explain in one sentence what an indicator computes, you're not allowed to trade with it. "RSI compares recent up-moves to recent down-moves to show momentum" passes; use it. "The squiggly line crossed the other squiggly line" does not.</p>
+</div>
+
+<details>
+<summary>For later: volume profile, orderbooks, footprint charts</summary>
+<div class="body">
+<p>There's a deeper toolkit that shows <em>where</em> volume traded (volume profile), what resting orders sit in the book (depth/orderbook), and who's hitting market buys vs. sells at each price (footprint/delta charts). This is real edge territory for intraday traders, and a near-total waste of your attention right now.</p>
+<p>Why wait? Because these tools answer refined questions, and you don't have refined questions yet. Volume profile is useful once you already think in levels. Orderbook reading is useful once you already understand that quotes get spoofed and pulled. Learn the basics, trade for six months, and these tools will click in a week. Learn them first and they're just more squiggles.</p>
+</div>
+</details>
+</section>
+<section id="ch5">
+<h2><span class="chip">05</span>The math that decides everything</h2>
+<p class="lede">This is the chapter beginners skip and professionals live in. Profitability isn't about predicting the market. It's about the relationship between three numbers: how often you win, how much you win, and how much you lose. Get this and you're ahead of 80% of retail.</p>
+
+<h3 id="ch5-rr">R: your unit of risk</h3>
+<p>Stop thinking in dollars. Start thinking in <strong>R</strong>, where 1R = the amount you risk on a single trade. If your account is $5,000 and you risk 1% per trade, 1R = $50. A trade that makes $150 made <strong>+3R</strong>. A stopped-out trade lost <strong>−1R</strong>. Always −1R, by construction. That's what the stop loss is for.</p>
+<p>Thinking in R does two things. It makes results comparable across trades and account sizes, and it partially disarms the emotional part of your brain: "I'm down 1R" hurts less and reads clearer than "I lost fifty dollars." Every serious trader's journal is denominated in R.</p>
+
+<h3>R:R, the reward-to-risk ratio</h3>
+<p>Before entering any trade, you know three prices: your <strong>entry</strong>, your <strong>stop</strong> (where the idea is wrong), and your <strong>target</strong> (where you take profit). The ratio of the distances is your R:R.</p>
+
+<div class="example">
+<div class="ex-title">Example: a complete trade, priced out</div>
+<p>Stock trades at $50. It just retested broken resistance at $49.50, which should now act as support. Below that, the setup is invalid.</p>
+<p>Entry: <code>$50.00</code> · Stop: <code>$49.00</code> (below the level, with room) · Target: <code>$53.00</code> (prior high)</p>
+<p>Risk = $1.00, Reward = $3.00 → this is a <strong>3R trade</strong>. If it works you make three times what you'd lose if it fails. Whether $1 is a lot depends on your position size, which you calculate from risk, never the other way around (chapter 6).</p>
+</div>
+
+<h3 id="ch5-exp">Hit rate and expectancy: the only equation you need</h3>
+<p>Your <strong>hit rate</strong> is how often your trades win. Beginners obsess over it, which is exactly wrong. A 90% hit rate can lose money; a 35% hit rate can be a great living. What matters is the combination:</p>
+<p style="text-align:center; font-family: var(--mono); font-size: 16px; margin: 20px 0;">
+expectancy = (win% × avg win) − (loss% × avg loss)
+</p>
+<p>Play with it. This table assumes every loss is exactly 1R:</p>
+<table>
+<tr><th>System</th><th>Hit rate</th><th>Avg win</th><th>Expectancy per trade</th><th>100 trades</th></tr>
+<tr><td>Coin-flip scalper</td><td class="num">50%</td><td class="num">1R</td><td class="num">0.00R</td><td class="num">0R, then fees make it negative</td></tr>
+<tr><td>"Always right" grinder</td><td class="num">90%</td><td class="num">0.1R</td><td class="num bad">−0.01R</td><td class="num bad">−1R, feels amazing until it doesn't</td></tr>
+<tr><td>Trend trader</td><td class="num">35%</td><td class="num">3R</td><td class="num good">+0.40R</td><td class="num good">+40R</td></tr>
+<tr><td>Level trader</td><td class="num">45%</td><td class="num">2R</td><td class="num good">+0.35R</td><td class="num good">+35R</td></tr>
+</table>
+<p>Look at row two carefully. That trader wins <em>nine out of ten trades</em> and loses money, because the occasional −1R wipes out ten tiny wins. This is the natural style of every beginner: take profits instantly (feels good), let losses run (avoids feeling bad). It produces a beautiful win rate and a dying account. Now look at the trend trader: wrong 65% of the time, profitable. <strong>You do not need to be right. You need your winners to be bigger than your losers.</strong></p>
+
+<div class="calc">
+<h4>Expectancy calculator</h4>
+<div class="calc-sub">Losses fixed at 1R. Find the combinations that survive.</div>
+<div class="row">
+  <div class="field"><label>Hit rate (%)</label><input type="number" id="exp-win" value="40" min="0" max="100"></div>
+  <div class="field"><label>Average winner (R)</label><input type="number" id="exp-rr" value="2" step="0.1" min="0"></div>
+</div>
+<div class="result" id="exp-out"><span class="big"></span><div class="sub"></div></div>
+</div>
+
+<div class="callout note">
+<span class="tag">Evolving R</span>
+<p>A trade's R:R isn't static. Say you entered that 3R trade at $50 and price runs to $52. From here, you're risking $3 of open profit (back to your $49 stop) to make $1 more. Your <em>remaining</em> trade is now a terrible 0.33R proposition. This is why traders move stops up as trades work: not to "lock in profit" for comfort, but because the math of the remaining trade has changed. Re-evaluate every open position as if you were entering it fresh right now: would you take this trade from here? If not, why are you still in it at full size?</p>
+</div>
+
+<h3 id="ch5-dd">Drawdown: the number that ends careers</h3>
+<p>Drawdown is the drop from your account's peak. The math of recovery is cruel and non-linear:</p>
+<table>
+<tr><th>You lose</th><th>You need to gain back</th></tr>
+<tr><td class="num">10%</td><td class="num">11%</td></tr>
+<tr><td class="num">25%</td><td class="num">33%</td></tr>
+<tr><td class="num">50%</td><td class="num bad">100%</td></tr>
+<tr><td class="num">75%</td><td class="num bad">300%</td></tr>
+<tr><td class="num">90%</td><td class="num bad">900%</td></tr>
+</table>
+<p>Halve your account and you must double it, a feat that takes good traders years, just to be back where you started. And the damage isn't only financial: deep in drawdown you trade worse, force setups, and size up to "win it back." The entire discipline of risk management in the next chapter exists to keep you out of the bottom rows of this table. Everything else is negotiable; this isn't.</p>
+</section>
+
+<section id="ch6">
+<h2><span class="chip">06</span>Risk management</h2>
+<p class="lede">Amateurs ask "how much can I make?" Professionals ask "how much can I lose, and is it capped?" This chapter is the cap.</p>
+
+<h3 id="ch6-stop">The stop loss</h3>
+<p>A stop loss is a standing order that closes your position at a predefined price. It's not an admission of weakness. It's the price of admission. Placing it correctly is a skill:</p>
+<ul>
+<li><strong>The stop goes where the idea is wrong</strong>, not where the loss feels acceptable. If you bought a support at $100, the idea is wrong when support breaks, so the stop belongs below $100 with some buffer, say $98.80. If that makes your position too big to stomach, the answer is a smaller position, never a tighter stop. A stop placed "close so I lose less" is just a donation with extra steps.</li>
+<li><strong>Expect stop hunts.</strong> Everyone can see the obvious low; stops clustered right beneath it are a pool of forced sellers, and price often dips exactly there before reversing. You can't fully avoid this, but you can give your stop breathing room beyond the obvious level and size accordingly.</li>
+<li><strong>Hard stops beat mental stops, forever.</strong> A "mental stop" is a stop you plan to execute manually when price gets there. What actually happens: price gets there, you hesitate, it drops more, and now selling feels impossible because "it's about to bounce." Put the order in the system the moment you enter. You will be tempted to trust yourself. Don't. Not for the first few years.</li>
+</ul>
+<p><strong>Trailing stops</strong> move your stop in the trade's favor as price runs: behind each new higher low, or behind a moving average. They're how trend traders turn 3R trades into 8R trades without predicting the top. The cost: you always give back some open profit at the end, by design. That's fine. You're exchanging the last slice of the move for the chance at a much bigger one.</p>
+
+<h3 id="ch6-size">Risk per trade and position sizing</h3>
+<p>The classic rule: <strong>risk 1% of your account per trade</strong> (0.5% while learning). Not "invest 1%", but <em>risk</em> 1%: if the stop is hit, you lose 1%. At 1% risk you can be wrong twenty times in a row, a properly bad streak, and be down just 18%. Painful, survivable. At 10% risk, the same streak leaves you 88% down: finished. And here's the uncomfortable truth about streaks: a trader with a 45% hit rate should <em>expect</em> a streak of 7+ losses somewhere in every couple hundred trades. Not as bad luck. As scheduled weather. Your risk per trade determines whether the weather kills you.</p>
+<p>Position size then falls out mechanically. You never pick a position size because it feels right. You calculate it:</p>
+<p style="text-align:center; font-family: var(--mono); font-size: 15.5px; margin: 18px 0;">
+position size = (account × risk%) ÷ (entry − stop)
+</p>
+
+<div class="calc">
+<h4>Position size calculator</h4>
+<div class="calc-sub">Risk decides size. Size never decides risk.</div>
+<div class="row">
+  <div class="field"><label>Account ($)</label><input type="number" id="ps-acct" value="5000"></div>
+  <div class="field"><label>Risk per trade (%)</label><input type="number" id="ps-risk" value="1" step="0.25"></div>
+  <div class="field"><label>Entry price</label><input type="number" id="ps-entry" value="50"></div>
+  <div class="field"><label>Stop price</label><input type="number" id="ps-stop" value="49"></div>
+</div>
+<div class="result" id="ps-out"><span class="big"></span><div class="sub"></div></div>
+</div>
+
+<p>Notice what this formula quietly does: a wide stop forces a small position, a tight stop allows a bigger one, and your dollar loss when wrong is <em>identical either way</em>. That consistency is the entire game. Traders don't blow up because they lose often. They blow up because loss number forty-seven was, for no good reason, twenty times bigger than the others.</p>
+
+<div class="callout warn">
+<span class="tag">On leverage</span>
+<p>Leverage doesn't change this math. It just lets you violate it faster. 10x leverage means a 10% adverse move wipes the position. If your calculated size requires leverage, fine, that's what it's for. If you're picking a leverage number first ("let's do 25x") and seeing what happens, you're not trading, you're at the casino, and the funding fees are the drinks.</p>
+</div>
+
+<h3>How many trades at once</h3>
+<p>Three open trades at 1% each is not necessarily 3% risk. If they're all "long crypto" or all "tech stocks," they're the same trade wearing different hats, and they will all hit their stops on the same red day. Count your <em>correlated</em> risk: as a beginner, keep total open risk under 3%, and treat correlated positions as one position. While learning, one or two open trades is plenty. Your attention doesn't scale as well as you think it does.</p>
+
+<h3 id="ch6-mgmt">Trade management</h3>
+<p>Management is everything between entry and exit. The uncomfortable truth: <strong>most management urges are your emotions asking for relief</strong>, and the discipline is distinguishing plan from panic. A workable default playbook:</p>
+<ul>
+<li>Trade goes nowhere for far longer than expected → your timing thesis is wrong even if price isn't at the stop; consider cutting at breakeven and freeing the capital and attention.</li>
+<li>Trade reaches +1R → many traders take partial profit (a third to a half) and move the stop to entry. From that point the trade can't lose. This costs you some upside on the big winners and buys enormous psychological stability. For beginners the trade-off is worth it.</li>
+<li>Trade runs → trail behind structure (higher lows for a long). Exit when structure breaks, not when the profit number makes you nervous.</li>
+</ul>
+<p>What management is <em>not</em>: widening a stop to "give it room" after entry (that's changing the bet because you're losing), or adding to a losing position to lower your average (that's doubling the bet because you're losing, the strategy of every blown-up account in history). Rule of thumb: <strong>after entry, changes may only ever reduce risk</strong>: tighten the stop, take partials, close early. Anything that increases risk after entry required a plan written before entry.</p>
+</section>
+<section id="ch7">
+<h2><span class="chip">07</span>Your toolkit</h2>
+<p class="lede">You need surprisingly little. A charting platform, a journal, and a realistic schedule. Beginners tend to buy tools instead of building skills. Resist that.</p>
+
+<h3>Charts: TradingView</h3>
+<p>TradingView is the default for a reason: every market in one place, clean drawing tools, alerts, and a free tier that covers everything a beginner needs. Spend an evening learning to draw horizontal levels quickly, set alerts, and flip timeframes with the keyboard (type <code>4h</code> or <code>1D</code> and hit enter).</p>
+<p>The single most underrated feature is <strong>alerts</strong>. Instead of staring at charts waiting for price to reach your level (which erodes your patience until you take a trade just to feel something), draw the level, set an alert, close the tab. The alert fires, <em>then</em> you go look. This one habit removes half of beginner overtrading, because it puts the market on your schedule instead of you on its.</p>
+
+<h3>The journal</h3>
+<p>Unjournaled trading isn't practice. It's just repetition, and you can repeat mistakes for a decade. The journal is where trades become lessons. A spreadsheet is fine. For every trade, log:</p>
+<ul>
+<li>Date, instrument, direction, setup type ("support retest", "breakout pullback"; you'll build this vocabulary in chapter 9)</li>
+<li>Entry, stop, target, position size → planned R:R</li>
+<li>Result in R, and <strong>whether you followed your plan</strong> (yes/no, the most important column)</li>
+<li>One honest sentence: how you felt, what you'd do differently</li>
+<li>A screenshot of the chart at entry. Memory rewrites history; screenshots don't</li>
+</ul>
+<p>After 30–50 trades, patterns emerge that you couldn't feel day-to-day: your Monday trades lose, one setup type carries all your profit, your "plan followed = no" trades average −1.4R. That's not self-help. That's your edge being located. Every trader who lasts keeps a journal. The correlation is not a coincidence.</p>
+
+<h3>How much time this actually takes</h3>
+<p>Less than you think, differently than you think. On higher timeframes, a workable routine is <strong>30–60 minutes a day</strong>: update your levels, check the calendar for scheduled news, review open positions, set alerts, journal. That's it. Then the alerts do the watching.</p>
+<p>What you should <em>not</em> do is keep charts open all day next to your actual job. Screen time correlates with overtrading, not with profit. If price isn't at your level, there is nothing to do, and standing around the market is how you invent reasons to act. The market rewards patience, but it charges rent for attention.</p>
+</section>
+
+<section id="ch8">
+<h2><span class="chip">08</span>Getting started: your three decisions</h2>
+<p class="lede">Before your first real trade, fix three variables: which market, which instrument, which timeframe. Fixing them matters more than choosing "right". A beginner changing games every two weeks learns none of them.</p>
+
+<h3>Decision 1: market</h3>
+<p>Covered in chapter 2: pick the liquid market whose hours fit your life and whose volatility doesn't shake you. One market. You can add more when you're profitable in the first, and not before.</p>
+
+<h3>Decision 2: instrument</h3>
+<ul>
+<li><strong>Spot</strong>: you buy the actual asset with money you have. No leverage, no liquidation, no funding fees. Worst case, the asset goes to zero and you lose what you put in. <strong>Start here.</strong></li>
+<li><strong>Perps / futures</strong>: contracts with built-in leverage. You post margin; if price moves far enough against you, you're liquidated and the margin is gone. Perps also charge <em>funding</em>, a recurring payment between longs and shorts that quietly bleeds positions held against the crowd. These are fine tools that beginners reliably misuse, because leverage converts small mistakes into fatal ones. Earn access to them with six profitable months on spot.</li>
+<li><strong>Options</strong>: you're no longer just trading direction; you're trading time and volatility too. You can be right on direction and still lose money because you were slow or volatility got crushed. A separate discipline. Later. Much later.</li>
+</ul>
+
+<h3>Decision 3: timeframe</h3>
+<p>Match it to your life, not your ambition. If you can check charts twice a day, you're a 4-hour/daily trader, full stop. Scalping the 1-minute chart between meetings isn't trading, it's an expensive fidget spinner. Higher timeframes also mean fewer decisions per week, and while you're learning, <em>every decision is where mistakes happen</em>. Fewer, better decisions is the whole strategy.</p>
+
+<div class="callout">
+<span class="tag">The paper trading phase</span>
+<p>Before real money: 20–30 trades on paper (TradingView has this built in), with full journaling, exactly as if real. Not to prove you're profitable. Paper results barely predict live results, because fear is absent. The goal is mechanical fluency: placing stops correctly, sizing correctly, journaling by habit. Then start live with an amount whose total loss would annoy you but change nothing: real enough that fear shows up, small enough that it can't hurt you. That fear is the thing you're actually training against. It never fully leaves; you just get better at acting through it.</p>
+</div>
+</section>
+
+<section id="ch9">
+<h2><span class="chip">09</span>Trading for real</h2>
+<p class="lede">A setup is a repeatable pattern with defined entry, stop, and target. Trading without defined setups isn't a strategy. It's moods with a brokerage account.</p>
+
+<h3>Identify and classify your setups</h3>
+<p>Professionals don't trade "the market." They trade two or three specific situations, over and over, and pass on everything else. Everything else, every interesting chart and every "this looks ready" feeling, is a pass by default. Two classic setups to study first (as objects of study, not blind recipes):</p>
+
+<div class="example">
+<div class="ex-title">Setup A: support/resistance flip retest</div>
+<p><strong>Context:</strong> price breaks a well-tested resistance with conviction (strong candle, elevated volume), then pulls back to it from above.</p>
+<p><strong>Entry:</strong> at the old resistance, once price shows it's holding (e.g., a strong bounce candle on the retest). <strong>Stop:</strong> below the flip zone with buffer. <strong>Target:</strong> next resistance above.</p>
+<p><strong>Logic:</strong> breakout buyers defend their entries, trapped shorts cover, sidelined buyers get their second chance. Three groups buying one zone.</p>
+</div>
+<div class="example">
+<div class="ex-title">Setup B: trend pullback</div>
+<p><strong>Context:</strong> established uptrend (higher highs and lows, price above rising 50-day MA). Price pulls back to a prior swing area or the MA, without panic in the candles.</p>
+<p><strong>Entry:</strong> on stabilization at the zone. <strong>Stop:</strong> below the pullback low. <strong>Target:</strong> prior high, then trail if it runs.</p>
+<p><strong>Logic:</strong> you're joining an existing imbalance of buyers at a discount, instead of chasing its most expensive moment. Trend continuation is the highest-probability event on any chart.</p>
+</div>
+
+<p>For each setup you adopt, write a one-page spec: what must be true to enter, where the stop and target go, what disqualifies it (e.g., "no entries in the direction against the daily trend", "no entries 30 minutes around major news"). Then collect evidence: screenshot every historical instance you can find. After fifty examples you'll <em>see</em> the pattern rather than guess at it, and you'll know its rough hit rate before risking a euro on it.</p>
+
+<h3>Taking the trade</h3>
+<p>When your alert fires and the checklist passes: calculate size from the calculator above, place entry, <strong>place the stop immediately</strong> (same minute, not "in a bit"), note the target, journal the entry, and then do the hardest thing in trading: nothing.</p>
+
+<h3>Adjusting: when it's fine and when it's a lie</h3>
+<p>Every adjustment you make mid-trade is either your plan executing or your emotions negotiating. The test is brutally simple: <strong>does this change reduce my risk, and would I have approved it before entering?</strong></p>
+<table>
+<tr><th>Adjustment</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>Moving stop up behind new structure</td><td class="good">Fine</td><td>Reduces risk; it's the plan working</td></tr>
+<tr><td>Taking a planned partial at +1R</td><td class="good">Fine</td><td>Pre-decided, reduces risk</td></tr>
+<tr><td>Closing early because the setup visibly broke</td><td class="good">Fine</td><td>New information about the idea itself</td></tr>
+<tr><td>Widening the stop "to give it room"</td><td class="bad">Lie</td><td>Increases risk because you're losing; the idea failed and you're renegotiating</td></tr>
+<tr><td>Adding to a loser to average down</td><td class="bad">Lie</td><td>Increases risk in a failing idea; how accounts die</td></tr>
+<tr><td>Closing a winner at +0.3R because "profit is profit"</td><td class="bad">Lie</td><td>Feels like discipline, is actually fear; destroys your expectancy math</td></tr>
+</table>
+<p>That last row deserves a highlight, because it doesn't look like a mistake. If your system needs 2R winners to be profitable and fear keeps clipping them at 0.3R, you've turned a winning system into a losing one <em>while following your entry rules perfectly</em>. Your journal's "average winner" column is where this crime gets discovered.</p>
+</section>
+
+<section id="ch10">
+<h2><span class="chip">10</span>How traders die</h2>
+<p class="lede">Rarely in one bad trade. Usually in predictable failure patterns that all feel reasonable from the inside. Learn to recognize them by name, because you will meet every one of them.</p>
+
+<h3>Overtrading</h3>
+<p>The most expensive habit in retail trading. It comes from a broken assumption: that trading more means earning more, as if trades were shifts at a job. But your edge only exists inside your setups, so every trade outside them is a coin flip minus fees. Symptoms: trading every day regardless of conditions, boredom entries, "small punts" between real setups. The fix is structural, not willpower: alerts instead of watching, a max of N trades per week, and the journal column that tags each trade as setup or improvisation. Watch the improvised ones bleed.</p>
+
+<h3>Mental slippage</h3>
+<p>The slow, quiet version of failure. Each violation is small: stop moved "just this once", size rounded up, a setup traded at 80% of checklist. Nothing blows up, so it continues, and each unpunished violation makes the next one easier. Three months later your rules exist only in theory, and you can't figure out why results decayed. The countermeasure is the yes/no "followed plan" column in your journal, reviewed weekly. Slippage survives on not being noticed; measurement kills it. And after any −3R day: stop, close the platform, review before you're allowed back. That's the fire door against slippage's fast cousin, <strong>revenge trading</strong>: trying to win a loss back <em>right now</em>, with size, from the least rational version of yourself.</p>
+
+<h3>Being too conservative</h3>
+<p>Yes, this kills too, just slowly. Risking 0.1% forever, skipping valid setups after two losses, taking profit the instant a trade turns green. The market can't pay you if you never let it, and there's a subtler cost: at homeopathic risk you don't respect the trades, so you don't learn from them either. Fear of losing is healthy; refusal to risk is just losing by other means: losing time. If you've been "practicing" for a year and can't pull the trigger on a valid setup at 0.5%, the problem is no longer education.</p>
+
+<h3>Impatience with winners, patience with losers</h3>
+<p>The default human setting, worth naming one final time because it's <em>the</em> beginner failure: losses stay open ("it'll come back") while wins get clipped instantly ("secure it"). Precisely backwards. Every rule in this guide (stops in the system, targets set at entry, partials only by plan, exits on structure) is scaffolding built to invert this one instinct. When you feel the urge to close a winner early, that's not analysis. That's your amygdala asking for a snack.</p>
+
+<div class="callout">
+<span class="tag">The actual goal of year one</span>
+<p>Not profit. <strong>Survival plus data.</strong> If you end year one roughly flat, with 150 journaled trades, two setups you can define precisely, and proof you can follow your own rules, you're ahead of the vast majority of people who ever tried this, and you now have something almost nobody gets: a real basis for year two.</p>
+</div>
+</section>
+
+<section id="resources">
+<h2><span class="chip">+</span>Resources</h2>
+<p class="lede">A short, curated list. The trading internet is 95% people selling you a dream; these are worth your time. Read them to learn how they think, not to copy their trades.</p>
+
+<h3>Good X accounts to start with</h3>
+
+<h4>Crypto traders, technical analysis</h4>
+<ul>
+<li><a href="https://x.com/Trader_XO" target="_blank" rel="noopener">@Trader_XO</a></li>
+<li><a href="https://x.com/tradermatt" target="_blank" rel="noopener">@tradermatt</a></li>
+</ul>
+
+<h4>Crypto traders, philosophy and education</h4>
+<ul>
+<li><a href="https://x.com/AlphaMind101" target="_blank" rel="noopener">@AlphaMind101</a></li>
+<li><a href="https://x.com/CryptoCred" target="_blank" rel="noopener">@CryptoCred</a></li>
+<li><a href="https://x.com/TraderMercury" target="_blank" rel="noopener">@TraderMercury</a></li>
+</ul>
+
+<h4>Crypto + macro</h4>
+<p style="font-size: 14.5px; color: var(--text-dim); margin-top: -4px;">Macro here means the non-crypto side: rates, currencies, indices, the broader risk environment that crypto trades inside of.</p>
+<ul>
+<li><a href="https://x.com/Pentosh1" target="_blank" rel="noopener">@Pentosh1</a></li>
+<li><a href="https://x.com/crypto_condom" target="_blank" rel="noopener">@crypto_condom</a></li>
+<li><a href="https://x.com/krugermacro" target="_blank" rel="noopener">@krugermacro</a></li>
+<li><a href="https://x.com/Tom__Capital" target="_blank" rel="noopener">@Tom__Capital</a></li>
+</ul>
+
+<div class="callout note">
+<span class="tag">How to follow traders without hurting yourself</span>
+<p>Never trade someone else's call. You don't know their entry, their size, their stop, or when they quietly exit. Follow people for their <em>process</em>: how they frame a setup, how they handle being wrong, how they manage risk. The moment an account makes you feel FOMO instead of teaching you something, mute it.</p>
+</div>
+
+<h3>YouTube</h3>
+<ul>
+<li><a href="https://www.youtube.com/@TraderDante" target="_blank" rel="noopener">Trader Dante</a></li>
+<li><a href="https://www.youtube.com/@TraderXO" target="_blank" rel="noopener">Trader XO</a></li>
+<li><a href="https://www.youtube.com/watch?v=q7BVTJol0IA&amp;list=PLvkpxFSTppmnQ7A5DP386zEKU0Tv_fatm" target="_blank" rel="noopener">Technical analysis playlist</a>, a full series, watch it in order</li>
+<li><a href="https://www.youtube.com/@TheOneLanceB" target="_blank" rel="noopener">Lance Beggs (TheOneLanceB)</a></li>
+</ul>
+
+<h3>Readings</h3>
+<ul>
+<li><a href="https://www.traderxo.com/t/process" target="_blank" rel="noopener">Trader XO on process</a>. Pairs directly with chapters 5, 6, and 9 of this guide.</li>
+</ul>
+
+<h3>Books</h3>
+<p>There are hundreds of trading books and most are filler. These two are personally read and recommended:</p>
+<ul>
+<li><a href="https://www.goodreads.com/en/book/show/58135191-alpha-trader" target="_blank" rel="noopener"><strong>Alpha Trader</strong> by Brent Donnelly</a>. A professional FX trader on what actually separates winners: process, self-awareness, and risk. Dense but readable; the rare book that treats you like an adult.</li>
+<li><a href="https://www.amazon.com/dp/1804090077" target="_blank" rel="noopener"><strong>Mastering the Mental Game of Trading</strong> by Steven Goldstein</a>. The psychology side: why you keep breaking your own rules and what to do about it. Best read after a few months of live trading, when you've met the problems it describes.</li>
+</ul>
+</section>
+<!-- SECTIONS -->
+</div>
+</main>
+</div>
+<script>
+// active nav highlighting
+const links = document.querySelectorAll('nav a');
+const sections = [...links].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => obs.observe(s));
+
+// R:R / expectancy calculator
+function calcExp() {
+  const win = parseFloat(document.getElementById('exp-win').value) || 0;
+  const rr = parseFloat(document.getElementById('exp-rr').value) || 0;
+  const w = win / 100;
+  const exp = w * rr - (1 - w) * 1;
+  const el = document.getElementById('exp-out');
+  const per100 = (exp * 100).toFixed(0);
+  el.querySelector('.big').textContent = exp.toFixed(2) + 'R per trade';
+  el.querySelector('.big').style.color = exp > 0 ? 'var(--accent)' : 'var(--red)';
+  el.querySelector('.sub').textContent = exp > 0
+    ? `Over 100 trades risking 1R each, you'd expect roughly +${per100}R. You have an edge, if these numbers hold up in real trading.`
+    : `Over 100 trades you'd expect roughly ${per100}R. This system loses money. Change the win rate, the R:R, or the system.`;
+}
+
+// position size calculator
+function calcSize() {
+  const acct = parseFloat(document.getElementById('ps-acct').value) || 0;
+  const riskPct = parseFloat(document.getElementById('ps-risk').value) || 0;
+  const entry = parseFloat(document.getElementById('ps-entry').value) || 0;
+  const stop = parseFloat(document.getElementById('ps-stop').value) || 0;
+  const el = document.getElementById('ps-out');
+  const riskAmt = acct * riskPct / 100;
+  const dist = Math.abs(entry - stop);
+  if (!dist || !entry) {
+    el.querySelector('.big').textContent = '–';
+    el.querySelector('.sub').textContent = 'Enter an entry and a stop price.';
+    return;
+  }
+  const units = riskAmt / dist;
+  const notional = units * entry;
+  el.querySelector('.big').textContent = units.toFixed(4).replace(/\.?0+$/, '') + ' units';
+  el.querySelector('.sub').textContent =
+    `You risk $${riskAmt.toFixed(2)} (${riskPct}% of $${acct.toLocaleString()}). ` +
+    `Stop distance is ${(dist / entry * 100).toFixed(2)}% from entry, so position size = $${riskAmt.toFixed(2)} ÷ $${+dist.toFixed(6)} = ` +
+    `${units.toFixed(4).replace(/\.?0+$/, '')} units ≈ $${notional.toLocaleString(undefined, {maximumFractionDigits: 0})} notional.`;
+}
+document.addEventListener('DOMContentLoaded', () => {
+  ['exp-win','exp-rr'].forEach(id => document.getElementById(id)?.addEventListener('input', calcExp));
+  ['ps-acct','ps-risk','ps-entry','ps-stop'].forEach(id => document.getElementById(id)?.addEventListener('input', calcSize));
+  calcExp(); calcSize();
+});
+</script>
+</body>
+</html>
